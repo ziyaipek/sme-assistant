@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOBİ-Asistan | Botanik</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #d1d7db; 
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .chat-container {
+            width: 100%;
+            max-width: 450px;
+            height: 90vh;
+            background-color: #e5ddd5;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        .chat-header {
+            background-color: #075e54;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            z-index: 10;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .chat-header span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #dcf8c6;
+            margin-left: auto;
+        }
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+            background-size: contain;
+        }
+        .message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            position: relative;
+            word-wrap: break-word;
+        }
+        .message.user {
+            align-self: flex-end;
+            background-color: #dcf8c6;
+            border-bottom-right-radius: 0;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+        .message.bot {
+            align-self: flex-start;
+            background-color: #ffffff;
+            border-bottom-left-radius: 0;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+        .input-area {
+            display: flex;
+            padding: 12px;
+            background-color: #f0f0f0;
+            align-items: center;
+        }
+        .input-area input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 30px;
+            outline: none;
+            font-size: 1rem;
+            background-color: white;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+        .input-area button {
+            background-color: #128c7e;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        .input-area button:hover {
+            background-color: #075e54;
+        }
+        .typing-indicator {
+            align-self: flex-start;
+            font-size: 0.85rem;
+            color: #555;
+            background: #fff;
+            padding: 6px 12px;
+            border-radius: 10px;
+            display: none;
+            margin-bottom: 5px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            🪴 KOBİ Botanik Asistanı
+            <span>Çevrimiçi</span>
+        </div>
+
+        <div class="chat-box" id="chat-box">
+            <div class="message bot">
+                Merhaba! Ben KOBİ Botanik yapay zeka asistanıyım. 🌱 Size siparişleriniz veya stoklarımız hakkında nasıl yardımcı olabilirim?
+            </div>
+            <div class="typing-indicator" id="typing-indicator">Asistan yazıyor...</div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Bir mesaj yazın..." autocomplete="off">
+            <button id="send-btn">➤</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message', sender);
+            msgDiv.innerText = text;
+            
+            chatBox.insertBefore(msgDiv, typingIndicator);
+            
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            appendMessage(text, 'user');
+            userInput.value = '';
+            
+            typingIndicator.style.display = 'block';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const data = await response.json();
+                
+                typingIndicator.style.display = 'none';
+                appendMessage(data.reply, 'bot');
+                
+            } catch (error) {
+                console.error("Hata:", error);
+                typingIndicator.style.display = 'none';
+                appendMessage('Bağlantı hatası oluştu. Lütfen tekrar deneyin.', 'bot');
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

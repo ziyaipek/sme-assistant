@@ -1,0 +1,21 @@
+{
+  "products": [
+    {"id": "P001", "name": "Sansevieria (Paşa Kılıcı)", "stock": 15, "price": 120.0},
+    {"id": "P002", "name": "Aloe Vera (Büyük Boy)", "stock": 8, "price": 95.0},
+    {"id": "P003", "name": "Geometrik Cam Teraryum Fanusu", "stock": 25, "price": 250.0},
+    {"id": "P004", "name": "Sukulent Aranjmanı (İzmir Serisi)", "stock": 0, "price": 180.0},
+    {"id": "P005", "name": "Premium Teraryum Toprağı (2L)", "stock": 40, "price": 45.0},
+    {"id": "P006", "name": "Zeze Bitkisi (Zamioculcas)", "stock": 12, "price": 210.0},
+    {"id": "P007", "name": "Makrome Bitki Askısı", "stock": 30, "price": 75.0},
+    {"id": "P008", "name": "Beyaz Seramik Saksı (Orta Boy)", "stock": 18, "price": 110.0},
+    {"id": "P009", "name": "Ficus Lyrata (Keman Yapraklı Kauçuk)", "stock": 5, "price": 450.0},
+    {"id": "P010", "name": "Kurutulmuş Süs Yosunu", "stock": 50, "price": 35.0}
+  ],
+  "orders": [
+    {"order_id": "ORD-1001", "customer_name": "Ayşe Yılmaz", "status": "Hazırlanıyor", "items": ["P001", "P008"]},
+    {"order_id": "ORD-1002", "customer_name": "Caner Kaya", "status": "Kargoya Verildi", "items": ["P003", "P005", "P010"]},
+    {"order_id": "ORD-1003", "customer_name": "Elif Demir", "status": "Teslim Edildi", "items": ["P002"]},
+    {"order_id": "ORD-1004", "customer_name": "Burak Şahin", "status": "İptal Edildi", "items": ["P009"]},
+    {"order_id": "ORD-1005", "customer_name": "Zeynep Çelik", "status": "Kargoya Verildi", "items": ["P004", "P007"]}
+  ]
+}
