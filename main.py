@@ -53,7 +53,7 @@ def get_order_status(order_id: str) -> str:
             
     return f"{order_id} numaralı bir sipariş sistemimizde bulunamadı. Lütfen sipariş numaranızı kontrol edin."
 
-API_KEY = "AIzaSyBXuKQ_5AQjXD44RPMHx_8X9HKXaad3RWM"
+API_KEY = ""
 genai.configure(api_key=API_KEY)
 
 sistem_yonergesi = """
